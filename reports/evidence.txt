@@ -1,0 +1,16 @@
+﻿Image IDs:
+v1=sha256:c697cc94590867c39741dad469d6d7344a91eb759bd91471959994a808b842ef
+v2=sha256:86dbd9a9eb0cd789bb016f12377d51ad5eafa02599add6609edaf599dec53ec3
+
+Failed-confirmation submission check after rollback:
+- Submission created by v2 during 503 fault: id=210, key=during_canary-dcf15b-010
+- GET /submissions/210 on v1 -> 200 OK
+- Repeat POST /submissions with key=during_canary-dcf15b-010 on v1 -> 200 OK, id=210, duplicate=true
+
+Structured JSONL log entries for request_id=51527e0c-4872-4aec-84d3-6b5b62ed14f4:
+{"timestamp":"2026-12-05T21:16:49.395453+00:00","version":"v2","request_id":"51527e0c-4872-4aec-84d3-6b5b62ed14f4","event":"submission_saved","status":201,"submission_id":210}
+{"timestamp":"2026-12-05T21:16:49.415740+00:00","version":"v2","request_id":"51527e0c-4872-4aec-84d3-6b5b62ed14f4","event":"confirmation_failed","status":503,"submission_id":210,"detail":"simulated confirmation delivery failure"}
+
+Metrics snapshot (v1):
+submission_requests_total{status="201",version="v1"} 580.0
+submission_requests_total{status="200",version="v1"} 2.0
