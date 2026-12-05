@@ -1,0 +1,10 @@
+global:
+  scrape_interval: 2s
+
+scrape_configs:
+  - job_name: "submissions-v1"
+    static_configs:
+      - targets: ["submissions-v1:8000"]
+  - job_name: "submissions-v2"
+    static_configs:
+      - targets: ["submissions-v2:8000"]

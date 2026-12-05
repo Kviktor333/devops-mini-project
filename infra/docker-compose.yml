@@ -1,0 +1,54 @@
+volumes:
+  prod_data:
+  staging_data:
+
+services:
+  submissions-staging:
+    image: ${STAGING_IMAGE_REF:-submissions-service:v2}
+    container_name: submissions-staging
+    environment:
+      APP_VERSION: ${STAGING_VERSION:-v2}
+      FAIL_CONFIRMATION: "false"
+      DB_PATH: /data/staging.db
+      LOG_PATH: /data/staging.jsonl
+    volumes:
+      - staging_data:/data
+    ports:
+      - "8080:8000"
+
+  submissions-v1:
+    image: ${V1_IMAGE_REF:-submissions-service:v1}
+    container_name: submissions-v1
+    environment:
+      APP_VERSION: "v1"
+      FAIL_CONFIRMATION: "false"
+      DB_PATH: /data/prod.db
+      LOG_PATH: /data/prod.jsonl
+    volumes:
+      - prod_data:/data
+    ports:
+      - "8081:8000"
+
+  submissions-v2:
+    image: ${V2_IMAGE_REF:-submissions-service:v2}
+    container_name: submissions-v2
+    environment:
+      APP_VERSION: "v2"
+      FAIL_CONFIRMATION: ${V2_FAIL_CONFIRMATION:-false}
+      DB_PATH: /data/prod.db
+      LOG_PATH: /data/prod.jsonl
+    volumes:
+      - prod_data:/data
+    ports:
+      - "8082:8000"
+
+  prometheus:
+    image: prom/prometheus:v3.1.0
+    container_name: submissions-prometheus
+    volumes:
+      - ./prometheus.yml:/etc/prometheus/prometheus.yml:ro
+    ports:
+      - "9090:9090"
+    depends_on:
+      - submissions-v1
+      - submissions-v2
