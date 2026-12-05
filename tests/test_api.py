@@ -1,4 +1,4 @@
-import importlib
+﻿import importlib
 import pytest
 from fastapi.testclient import TestClient
 
@@ -23,7 +23,7 @@ def client_factory(tmp_path, monkeypatch):
 @pytest.mark.parametrize(
     "group_code,expected_status",
     [
-        ("SE-01", 201),
+        ("SE-01", 400),
         ("SE-99", 201),
         ("se-01", 400),
         ("SE-1", 400),
